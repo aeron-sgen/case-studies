@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="/case-studies/_assets/chrome/assets/favicon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/case-studies/_assets/chrome/assets/fonts/Montserrat-Variable.woff2" crossorigin>
 <link rel="stylesheet" href="/case-studies/_assets/chrome/_design/site-sheets.css?v=2e23a620">
-<link rel="stylesheet" href="/case-studies/_assets/kit.css?v=729fdc83">
+<link rel="stylesheet" href="/case-studies/_assets/kit.css?v=6112d96c">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dispenza.com/#organization","name":"Dispenza","url":"https://dispenza.com/","logo":"https://dispenza.com/sites/sgen_dispenza_com/uploads/2024/12/Rectangle1.webp","image":"https://dispenza.com/sites/sgen_dispenza_com/uploads/2024/12/Rectangle1.webp"},{"@type":"WebPage","@id":"https://dispenza.com/case-studies/tcg#webpage","url":"https://dispenza.com/case-studies/tcg","name":"The Cannabis Guys, Toronto: +50% Sales in 6 Months | Dispenza","description":"The Cannabis Guys grew sales 50% in six months in the heart of Toronto. See the rankings, share of local voice and customer actions behind the result.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","@id":"https://dispenza.com/#website","url":"https://dispenza.com/","name":"Dispenza"},"about":[{"@id":"https://dispenza.com/case-studies/tcg#client"}],"publisher":{"@id":"https://dispenza.com/#organization"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://dispenza.com/sites/sgen_dispenza_com/uploads/2026/09/thecannabisguys_multi.webp"},"breadcrumb":{"@id":"https://dispenza.com/case-studies/tcg#breadcrumb"}},{"@type":"Article","@id":"https://dispenza.com/case-studies/tcg#article","headline":"THE CANNABIS GUYS","alternativeHeadline":"HOW THE CANNABIS GUYS INCREASED SALES BY 50% IN 6 MONTHS IN THE HEART OF TORONTO","description":"The Cannabis Guys grew sales 50% in six months in the heart of Toronto. See the rankings, share of local voice and customer actions behind the result.","mainEntityOfPage":{"@id":"https://dispenza.com/case-studies/tcg#webpage"},"author":{"@id":"https://dispenza.com/#organization"},"publisher":{"@id":"https://dispenza.com/#organization"},"image":"https://dispenza.com/sites/sgen_dispenza_com/uploads/2026/09/thecannabisguys_multi.webp","about":[{"@type":"Store","@id":"https://dispenza.com/case-studies/tcg#client","name":"The Cannabis Guys","url":"https://thecannabisguys.ca","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"}}]},{"@type":"BreadcrumbList","@id":"https://dispenza.com/case-studies/tcg#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dispenza.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://dispenza.com/case-studies"},{"@type":"ListItem","position":3,"name":"The Cannabis Guys","item":"https://dispenza.com/case-studies/tcg"}]}]}</script>
 <style id="cs-live-css">
 /* src/cs-live.css - the live porter's few additions to the owner's case pages (CONTRACT-CS.md 6.6). Inlined in the head.
@@ -50,6 +50,8 @@
 /* MORE CASE STUDIES: the business name when there is no logo yet, a light plate for a dark-ink logo, the map shot */
 .csx-case__name{margin:0 0 var(--ds-space-md)}
 .tc-case__logo.csx-case__logo--plate{box-sizing:content-box;max-width:calc(100% - 20px);padding:6px 10px;border-radius:var(--ds-r-control);background:var(--ds-bg-light)}
+/* B7 (fix round 2): a plated card logo keeps the 56px box of the other card logos (44px mark + 6px padding, like the newer pages' logo chips) */
+.tc-case__media > img.tc-case__logo.csx-case__logo--plate{box-sizing:border-box}
 .csx-case__map{background:var(--ds-bg-surface)}
 .csx-case__logo--fit{max-width:100%;object-fit:contain;object-position:left center}
 
@@ -427,7 +429,7 @@ Resources
             <h1 class="tc-head__title" id="tcg-title" data-reveal="">THE CANNABIS GUYS</h1>
             <p class="mc-head" data-reveal="">HOW THE CANNABIS GUYS INCREASED SALES BY 50% IN 6&nbsp;MONTHS IN THE HEART OF TORONTO</p>
             <p class="tc-head__lede mc-body--lead" data-reveal="">Exploring The Cannabis Guys: A Successful Marketing Case Study</p>
-            <p class="tc-head__lede" data-reveal="">The Cannabis Guys is a small 2 location retail dispensary in Toronto. Run by a father and son and building products for consumers and other dispensaries, they are ambitiously aiming to open locations in the United States very soon.</p>
+            <p class="tc-head__lede" data-reveal="">The Cannabis Guys is a small 2-location retail dispensary in Toronto. Run by a father and son and building products for consumers and other dispensaries, they are ambitiously aiming to open locations in the United States very soon.</p>
             <div class="mc-actions" data-dzr-hero data-reveal=""><a class="btn btn--solid" href="https://dispenza.com/contact" data-dzr-cta>Book my demo</a></div>
           </div>
           <div class="tc-head__media" data-media-in="">
@@ -480,7 +482,7 @@ Resources
           </div>
           <div class="tc-metric" data-reveal="">
             <!-- NOT COUNTED. "2-3X" is a RANGE, not a single number. A counter would have to pick one end of it and would publish a figure the client never wrote. Static. -->
-            <span class="tc-metric__figure">2-3X</span>
+            <span class="tc-metric__figure">2-3x</span>
             <span class="tc-metric__label">NEW CUSTOMERS DAILY</span>
           </div>
           </div>
@@ -566,7 +568,7 @@ Resources
                 <div class="mc-actions"><a class="btn btn--ghost" href="/case-studies/nuleafnv">VIEW CASE STUDY</a></div>
               </div>
               <div class="tc-case__media">
-                <img class="tc-case__logo" src="/case-studies/_assets/proof/nuleafnv/nuleaf-1.webp" alt="NuLeaf NV logo" width="200" height="200" loading="lazy" decoding="async">
+                <img class="tc-case__logo" src="/case-studies/_assets/proof/nuleafnv/nuleaf.webp" alt="NuLeaf NV logo" width="196" height="48" loading="lazy" decoding="async">
                 <figure class="tc-case__shot tc-lift">
                   <img src="/case-studies/_assets/proof/nuleafnv/dispensary-shop-portfolio-by-dispenza-digital-marketing.webp" alt="Two customers being served at a dispensary counter." width="589" height="433" loading="lazy" decoding="async">
                 </figure>
@@ -580,7 +582,7 @@ Resources
                 <div class="mc-actions"><a class="btn btn--ghost" href="/case-studies/norcal">VIEW CASE STUDY</a></div>
               </div>
               <div class="tc-case__media">
-                <img class="tc-case__logo" src="/case-studies/_assets/proof/norcal/norcal.webp" alt="Norcal Holistics logo" width="174" height="172" loading="lazy" decoding="async">
+                <img class="tc-case__logo csx-case__logo--plate" src="/case-studies/_assets/proof/norcal/norcal.webp" alt="Norcal Holistics logo" width="174" height="172" loading="lazy" decoding="async">
                 <figure class="tc-case__shot tc-lift">
                   <img src="/case-studies/_assets/proof/norcal/dispensary-menu-portfolio-mobile-phone-view.webp" alt="A hand holding a phone showing the Norcal Holistics online menu." width="589" height="433" loading="lazy" decoding="async">
                 </figure>
@@ -602,7 +604,7 @@ Resources
             </li>
             <li class="tc-case" data-reveal="">
               <div class="tc-case__copy">
-                <p class="tc-case__loc">+1504% Increase In Discovery Traffic</p>
+                <p class="tc-case__loc">+1504% Increase in Discovery Traffic</p>
                 <h3 class="tc-case__h">180% Website Visits</h3>
                 <p class="csx-case__where">Firehouse 365</p>
                 <div class="mc-actions"><a class="btn btn--ghost" href="/case-studies/firehouse">VIEW CASE STUDY</a></div>
@@ -617,8 +619,9 @@ Resources
           
             <li class="tc-case" data-reveal="">
               <div class="tc-case__copy">
-                <p class="tc-case__loc">Top 3 In 153 Towns</p>
-                <h3 class="tc-case__h">#1 Of 64 In Gloucester County, NJ</h3>
+                <p class="tc-case__loc">Top 3 in 153 Towns</p>
+                <h3 class="tc-case__h">#1 of 64 in Gloucester County, NJ</h3>
+                <p class="csx-case__where">Nova Farms</p>
                 <div class="mc-actions"><a class="btn btn--ghost" href="/case-studies/nova-farms" aria-label="VIEW CASE STUDY: Nova Farms">VIEW CASE STUDY</a></div>
               </div>
               <div class="tc-case__media">
@@ -630,8 +633,9 @@ Resources
             </li>
             <li class="tc-case" data-reveal="">
               <div class="tc-case__copy">
-                <p class="tc-case__loc">Top 3 In 88 Towns</p>
-                <h3 class="tc-case__h">#1 Of 57 In Ingham County, MI</h3>
+                <p class="tc-case__loc">Top 3 in 88 Towns</p>
+                <h3 class="tc-case__h">#1 of 57 in Ingham County, MI</h3>
+                <p class="csx-case__where">High Society</p>
                 <div class="mc-actions"><a class="btn btn--ghost" href="/case-studies/high-society" aria-label="VIEW CASE STUDY: High Society">VIEW CASE STUDY</a></div>
               </div>
               <div class="tc-case__media">

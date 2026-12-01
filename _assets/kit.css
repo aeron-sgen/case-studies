@@ -1342,3 +1342,161 @@ html.is-drawer-open .dzf-p-sticky { transform: translateY(110%) !important; visi
   .csx-zoom__cap .csx-zoom__live { letter-spacing: .05em; }
 }
 /* end T6 */
+
+/* ===== fix round 2 2026-11-26 (gap-report ids; tested in place after kit.css) ===== */
+/* N2 */
+/* N2 (newer template, desktop remainder) town / county card grids (.csx-near__list): from 1024px the grid is 4 columns
+       (auto-fill, 150px minimum), so a list of 5 or 9 cards left one card alone on its last row (11 lists on 8 pages:
+       club-78, cookies, flora-terra, high-level-health x2, high-society x3, lava-leaf-organics, legacy-dispensary,
+       nova-farms). Those lists (4n+5 cards) take 3 columns: 5 = 3 + 2, 9 = 3 + 3 + 3. Single cards and every other count
+       keep 4 columns. Phones and tablets keep the kit's N2 span rule (max-width 1023.98px), so the two do not overlap. */
+@media (min-width: 1024px) {
+  .csx-near .csx-near__list:has(> .csx-near__town:last-child:nth-child(4n+5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* end N2 */
+
+/* T3 */
+/* T3 (all 35 newer pages) EVERY TOP-3 SPOT rows from 768px up: the CITY / COUNTY chip sat inline after short board names
+       and wrapped under long ones, so rows in one table had two heights. The chip takes its own line under the board name
+       at every width (the kit's T3 already does this under 768px), so every row has the same structure. The board name
+       balances its lines, so a state code is not left alone on a last line ("Aroostook County, / ME"). */
+.csx-spots .csx-spots__lv { display: block; width: fit-content; margin: 4px 0 0; }
+.csx-spots .csx-spots__t td[data-label="Board"] { text-wrap: balance; }
+/* end T3 */
+
+/* R51 */
+/* R51 (royal-weed, the-highlands, 4twenty-market) COUNTY chip under long county names at 768 and 1440: the T3 block above
+       covers it (one rule for every row); this block has no rules of its own. */
+/* end R51 */
+
+/* T18 */
+/* T18 ITS FULL REACH with three figures (.csx-big--3): two columns left the third figure alone in a full-width second row.
+       From 768px the three sit in one row of three, the third with the same divider and padding as the second. Phones keep
+       2 + a full-width third (the kit's T18 span). One-figure blocks (.csx-big--1) already span the row (kit T18). */
+@media (min-width: 768px) {
+  .tc-metrics.csx-big.csx-big--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tc-metrics.csx-big.csx-big--3 > .tc-metric:last-child:nth-child(odd) { grid-column: auto; }
+  .tc-metrics.csx-big.csx-big--3 > .tc-metric:nth-child(3) { border-left: 1px solid var(--ds-line); padding-left: var(--ds-space-md); }
+}
+/* end T18 */
+
+/* R50 */
+/* R50 (nova-farms) desktop hero: the 5-tile map mosaic (wide Greenville tile + 2 rows of 2) ends ~274px below "Book my demo"
+       (1440x900: button bottom 703, mosaic 215-977), so its last row stood beside an empty left column. This takes the
+       centring half of P135: the text column is centred against the mosaic (1440x900: 137px above the copy and 137px below
+       the button, button bottom 840). As in P135 it applies only where the button stays on the first screen once centred
+       (measured, centred button bottom: up to 702px from 1024 to 1149px, 756px from 1150 to 1279px, 849px from 1280px);
+       shorter windows (1280x720, 1366x768, 1536x864) keep today's layout. P135's other half (small tiles cropped to 5:3) is
+       NOT taken: on this page it would cut ranking points off the Gloucester County map (1400x1125 source; every 5:3 crop
+       loses points at its top or bottom), and the wide Greenville tile is already at its tightest crop (T16). Matches only
+       a hero mosaic of exactly 5 tiles (only nova-farms). */
+@media (min-width: 1024px) and (max-width: 1149.98px) and (min-height: 740px),
+       (min-width: 1150px) and (max-width: 1279.98px) and (min-height: 800px),
+       (min-width: 1280px) and (min-height: 880px) {
+  .tc-head__grid--media:has(> .tc-head__media .csx-mosaic > .csx-tile:nth-child(5):last-child) > .tc-head__copy { align-self: center; }
+}
+/* end R50 */
+
+/* R63 */
+/* R63 (13 AROUND THE STORE grids on 11 pages: biomeds-of-colorado-springs, cannable-cannabis, cookies x2, harbor-collective,
+       kanna, lava-leaf-organics, legacy-dispensary x2, lovely-buds, rose-collective, swish-cannabis, zen-garden) phones: the
+       grid image was cropped to a square at 207% width around its centre, which cut the map key baked into its lower right
+       (ITS POSITION ... / Not in the top 20) to a sliver of chip edges and letters, and on harbor-collective's 2 mi grid
+       halved the outer dot columns and the top row. Under 768px these grids show x 23.5% to 100% of the image at full
+       height: the key panel is whole, and so is every dot (dots start at 25.4% or later in all 13; measured by pixel scan).
+       The image is shown smaller than before (about 0.41 of its size at 375px, was 0.65), the cost of keeping the key.
+       Matched by the image's 1200 x 693 size: all 13 keyed grids have it and none of the 46 key-less grids (1200 x 684,
+       1040 x 592) do; those keep today's centred crop, which already holds all their dots. The phone credit chip
+       ("(c) OpenStreetMap contributors") stays; on these grids it moves into the bottom corner (2px in, no vertical
+       padding) so it covers the image's own small credit and clears the key's last line of text. 768px and up: unchanged. */
+@media (max-width: 767.98px) {
+  .csx-zoom__frame--grid:has(> img[width="1200"][height="693"]) { aspect-ratio: 918 / 693; }
+  .csx-zoom__frame--grid > img[width="1200"][height="693"] { left: auto; right: 0; top: 0; width: calc(100% * 1200 / 918); transform: none; }
+  .csx-zoom__frame--grid:has(> img[width="1200"][height="693"]) > .csx-zoom__osm { right: 2px; bottom: 2px; padding-top: 0; padding-bottom: 0; }
+}
+/* end R63 */
+
+/* R65 */
+/* R65 (15 newer pages, 28 lists) "Show all N spots" (summary.csx-spots__all) vanished once opened (page rule
+       .csx-spots__more[open]>.csx-spots__all{display:none}), so the rest of a list could not be closed again (Nova Farms'
+       159-spot list adds ~17,700px at 375px). While open the summary stays where it is, above the extra rows, and reads
+       "Show fewer", with the same gap below it as above; activating it (tap, click, Enter or Space) closes the list and it
+       reads "Show all N spots" again. The "Show all N spots" text stays in the element at zero size and "Show fewer" comes
+       from ::after (an inline-block, so the accessible name reads "Show all N spots Show fewer", state expanded: it has the
+       visible label in it). */
+.csx-spots .csx-spots__more[open] > .csx-spots__all { display: inline-block; margin-bottom: var(--ds-space-sm); font-size: 0; letter-spacing: 0; }
+.csx-spots .csx-spots__more[open] > .csx-spots__all::after { content: "Show fewer"; display: inline-block; font-size: var(--ds-step-micro); letter-spacing: .1em; }
+/* end R65 */
+
+/* R5 */
+/* R5 (flwrco, norcal, nuleafnv, tcg) older template, SOLV stat label 'INCREASE IN SOLV FOR "DISPENSARY NEAR ME"' left 'ME"' alone
+       on its second line at 375 and 768. The label balances its lines, as the KEYPHRASE subheading above it already does (P93).
+       Older pages only (no .csx-page, not the hub); one-line labels do not change. */
+body:not(.csx-page):not(.cs-index) .tc-sec[id$="-solv"] .tc-metric__label { text-wrap: balance; }
+/* end R5 */
+
+/* R16 */
+/* R16 (all pages) keyboard focus could land on a control hidden behind the sticky "Book my demo" bar (70px tall from 720px up;
+       64-71px plus the 28px close tab above it on phones), because the page reserved nothing at the bottom when it scrolled a
+       focused control into view. While the bar has not been closed, the page keeps the bar's height (plus a small gap) clear at
+       the bottom for focus scrolling; once it is closed (.is-dismissed) nothing is reserved. Anchor jumps use the top padding
+       and do not change. */
+html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
+@media (max-width: 719px) {
+  html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 108px; }
+}
+/* end R16 */
+
+/* R43 */
+/* R43 (31 newer pages) FAQ questions (h3.csx-faq__q) ended with one word alone ('... hired / Dispenza?', 'Club / 78?'): the
+       question balances its lines. No wording change. */
+.csx-faq__q { text-wrap: balance; }
+/* end R43 */
+
+/* R44 */
+/* R44 (10 newer pages with a multi-store SOLV table) phones: the table's column headers were 10px and '"WEED NEAR / ME"' left
+       'ME"' alone. Under 768px they are 12px (the 12px floor; the same size as at 768px and up) and balance their lines, so a
+       quoted search breaks as '"WEED / NEAR ME"'. Colour unchanged (#9f9f9f on the panel, 6.8:1). No wording change. */
+@media (max-width: 767.98px) {
+  .csx-page .csx-solv thead th { font-size: 12px; text-wrap: balance; }
+}
+/* end R44 */
+
+/* R45 */
+/* R45 (black-bear-hemp, high-society, harbor-collective, tree-of-life, rebud) phones: EVERY TOP-3 SPOT board names wrapped
+       with a short last line ('... MOUNT / PLEASANT', '... BIRCH / RUN'): the names balance their lines, as the store
+       headings (.csx-store__name) already do. No wording change. */
+.csx-page .csx-spots__name { text-wrap: balance; }
+/* Three names that balancing would split where the normal wrap does not ('Cannabis / Connection West / Springfield
+       Dispensary', 'Cannable / Cannabis ...', 'Lava Leaf / Organics ...') keep the normal wrap. Each is picked by its own
+       store's place id in its board links (cannabis-connection West Springfield, cannable-cannabis, lava-leaf-organics). */
+.csx-page details.csx-spots:has(a[href*="focus=ChIJhfAI_0Hh5okRKpS4zGSLznI"]) .csx-spots__name,
+.csx-page details.csx-spots:has(a[href*="focus=ChIJ9c9y7cj7lIARtHIgFcsaANc"]) .csx-spots__name,
+.csx-page details.csx-spots:has(a[href*="focus=ChIJFwubpfGPO4cRg2mIu8Cs0Oc"]) .csx-spots__name { text-wrap: wrap; }
+/* end R45 */
+
+/* R46 */
+/* R46 (17 newer pages) phones: the map-switch tab's unit ('2 towns', '1 town') was .42em of a 21px figure = 8.8px and, on the
+       selected tab, painted with the figure's gradient (down to ~3.2:1 on the tab). Under 768px it is at least 12px, and on the
+       selected tab a solid colour: the gradient's light end (#ae76ef = --ds-accent-ink, ~5.3:1 on the tab). On an unselected tab
+       it keeps the figure's plain light colour. Tablet and desktop keep the gradient (12.6px and 22.4px). */
+@media (max-width: 767.98px) {
+  .csx-page .csx-zoom__tab .csx-zoom__unit { font-size: max(12px, .42em); }
+  .csx-page .csx-zoom.is-tabbed .csx-zoom__tab[aria-selected="true"] .csx-zoom__unit { -webkit-text-fill-color: var(--ds-accent-ink); }
+}
+/* end R46 */
+
+/* R48 */
+/* R48 (get-bakd, high-society, legacy-dispensary, noire, nova-farms, rootd-in-the-510) map-card rank badge: the line under the
+       big figure ('of 320 across all three searches') left 'searches' alone at 768px and up: it balances its lines. */
+.csx-zoom__cap .csx-zoom__bs { text-wrap: balance; }
+/* end R48 */
+
+/* R58 */
+/* R58 (35 newer pages) phones: the EVERY TOP-3 SPOT 'View ->' links were 51x15px and the SOLV table's town links 20px tall,
+       under the 24px minimum target. Under 768px both get 5px of vertical padding: the tap area is 25-30px tall, nothing moves
+       (padding on an inline link does not change the line) and nothing is painted on it. The hub's board links are not here. */
+@media (max-width: 767.98px) {
+  .csx-page .csx-spots__go a, .csx-page .csx-solv tbody th a { padding-top: 5px; padding-bottom: 5px; }
+}
+/* end R58 */
