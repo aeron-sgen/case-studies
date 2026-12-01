@@ -1066,7 +1066,9 @@ html.is-drawer-open .dzf-p-sticky { transform: translateY(110%) !important; visi
        "VAN / BUREN"), and taking the arrow out of the line (zero-width or absolutely placed) either changed nothing or put
        the arrow on its own line / outside the link. A shorter phone label, or non-breaking spaces inside place names, are
        text / markup changes and are not made. */
-.csx-zoom__cap .csx-zoom__live { text-wrap: pretty; }
+/* T6 fix round 3 2026-12-01: the place name in each label is now joined with non-breaking spaces (markup only, same
+       words), so the link balances its lines: "SEE IT LIVE ON THE / <PLACE> BOARD ->" instead of a lone "BOARD ->". */
+.csx-zoom__cap .csx-zoom__live { text-wrap: balance; }
 /* end T6 */
 
 /* T7  store hero: the sub-line ("How Flora Terra took ... from Santa / Rosa") left one word alone on 4 pages at 1024px and 12
@@ -1494,9 +1496,33 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
 
 /* R58 */
 /* R58 (35 newer pages) phones: the EVERY TOP-3 SPOT 'View ->' links were 51x15px and the SOLV table's town links 20px tall,
-       under the 24px minimum target. Under 768px both get 5px of vertical padding: the tap area is 25-30px tall, nothing moves
-       (padding on an inline link does not change the line) and nothing is painted on it. The hub's board links are not here. */
+       under the 24px minimum target. Under 768px both get vertical padding up to a 44px tap area ('View ->' 14.5px on 15px
+       text, town links 12px on 20px text; fix round 3 2026-12-01, was 5px = 25-30px). Nothing moves (padding on an inline
+       link does not change the line) and nothing is painted on it. The hub's board links are not here. */
 @media (max-width: 767.98px) {
-  .csx-page .csx-spots__go a, .csx-page .csx-solv tbody th a { padding-top: 5px; padding-bottom: 5px; }
+  .csx-page .csx-spots__go a { padding-top: 14.5px; padding-bottom: 14.5px; }
+  .csx-page .csx-solv tbody th a { padding-top: 12px; padding-bottom: 12px; }
 }
 /* end R58 */
+
+/* ===== fix round 3 2026-12-01 (gap-report ids; tested in place after kit.css) ===== */
+/* T7 */
+/* T7 (store hero, phones under 414px) the hero H2 p.mc-head ran 1-12px past its column at 360px once each place name is
+       joined with non-breaking spaces (cookies, swish-cannabis, royal-weed), and zen-garden left "AROUND" alone at 375px.
+       Under 414px the 28px headline (csx-head--long) is 26px, the size the csx-head--xlong headlines already have. The
+       short 38px headlines (big-sur-canna-botanicals, club-78, kanna) are not changed. No wording change. */
+@media (max-width: 413.98px) {
+  .csx-page .tc-head.csx-head--long .tc-head__copy .mc-head { font-size: 26px; }
+}
+/* Under 360px (e.g. 320px phones) the joined place names still ran past the column on cookies, swish-cannabis and
+   royal-weed at 26px; 23px keeps every long hero headline inside its column (tested on all 35 newer pages). */
+@media (max-width: 359.98px) {
+  .csx-page .tc-head.csx-head--long .tc-head__copy .mc-head { font-size: 23px; }
+}
+/* end T7 */
+/* R58 (follow-up) the SOLV table town links got a 44px box, but the next table cell painted over the bottom of the
+   padding, leaving 36-37px tappable; position: relative lifts the link above it (43-44px tappable), no layout change. */
+@media (max-width: 767.98px) {
+  .csx-page .csx-solv tbody th a { position: relative; }
+}
+/* end R58 follow-up */
