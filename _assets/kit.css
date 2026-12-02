@@ -1543,3 +1543,19 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
   .csx-page .tc-head__copy #cs-zen-garden-title + .mc-head { font-size: min(21px, calc((100vw - 48px) / 12.9)); }
 }
 /* end T7 */
+
+/* ===== fix round 5 2026-12-02 (gap-report ids) ===== */
+/* T7 */
+/* T7 (planet-nugg hero, phones under 390px) the headline "TOP 3 FOR "WEED NEAR ME" IN 4 TOWNS AROUND FARMINGDALE" left
+       "FARMINGDALE" alone on its last line at 320-414px and 1440px, and "AROUND" alone at 320px. "AROUND FARMINGDALE" is
+       now joined with a no-break space in the markup; joined, that line is 12.77 x the font size (332px at 26px), up to
+       60px past the column under 390px. On this page only (its h1 id), under 390px the headline shrinks with the column
+       (1/13.3 of it: 20.5px at 320px, 23.5px at 360px, 24.6px at 375px; was 26px), leaving 10-14px spare, and reads
+       TOP 3 FOR / "WEED NEAR ME" / IN 4 TOWNS / AROUND FARMINGDALE. 390px and up unchanged (the line fits at 26px and
+       36px). The other 34 hero headlines are not changed. Same round, markup only: the intro lines of
+       biomeds-of-colorado-springs and zen-garden join "next door." with a no-break space, so "door." no longer stands
+       alone (375px / 320px). No wording change. */
+@media (max-width: 389.98px) {
+  .csx-page .tc-head__copy #cs-planet-nugg-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 13.3)); }
+}
+/* end T7 */
