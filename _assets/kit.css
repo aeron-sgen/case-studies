@@ -1526,3 +1526,20 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
   .csx-page .csx-solv tbody th a { position: relative; }
 }
 /* end R58 follow-up */
+
+/* ===== fix round 4 2026-12-02 (gap-report ids) ===== */
+/* T7 */
+/* T7 (zen-garden hero, phones under 375px) the headline "#1 IN 5 TOWNS AROUND SACRAMENTO" left "AROUND" alone at 320px
+       and 360px. "AROUND SACRAMENTO" is now joined with a no-break space in the markup; joined, that line is 324px wide at
+       26px, 12px past the 312px column at 360px. On this page only (its h1 id), the headline is 24px from 360px to 374px and
+       21px under 360px (was 26px / 23px), leaving 10-13px spare; under 319px it shrinks with the column (1/12.9 of it; the
+       joined line is 12.47 x the font size) so it never runs past it. 375px and up unchanged (the line fits at 26px). The
+       other 34 hero headlines are not changed. Same round, markup only: the intro lines' "El Paso County"
+       (biomeds-of-colorado-springs) and "Suffolk County" (planet-nugg) joined with no-break spaces. No wording change. */
+@media (max-width: 374.98px) {
+  .csx-page .tc-head__copy #cs-zen-garden-title + .mc-head { font-size: 24px; }
+}
+@media (max-width: 359.98px) {
+  .csx-page .tc-head__copy #cs-zen-garden-title + .mc-head { font-size: min(21px, calc((100vw - 48px) / 12.9)); }
+}
+/* end T7 */
