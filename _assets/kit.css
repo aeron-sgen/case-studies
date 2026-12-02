@@ -1559,3 +1559,84 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
   .csx-page .tc-head__copy #cs-planet-nugg-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 13.3)); }
 }
 /* end T7 */
+
+/* ===== fix round 6 2026-12-02 (gap-report ids) ===== */
+/* T7 */
+/* T7 (The Imprint intro p.csx-lead, 29 of the 35 newer pages) the intro line left one word alone on its last line, or split
+       a place name / "top 3" across lines, at some widths (e.g. harbor-collective "San / Ysidro." 360px, joyleaf
+       "Staten / Island." 360px, noire "top / 3." 375px, swish-cannabis "store." 360-1024px). text-wrap: pretty lets the
+       browser re-break the intro so its last line is not a single word. Measured on 35 pages x 9 widths: fixes 23
+       width-instances, creates none; no intro changes line count or height, the hero and the page below it do not move.
+       Not on six pages (by their doc ids): biomeds-of-colorado-springs and get-bakd (pretty would split "Manitou Springs"
+       at 375px / "top 3" at 414px), euphoria-wellness and rebud (would split "Clark County" / "Los Angeles County" in
+       their HOLD intros), black-bear-hemp and nova-farms (their HOLD intros would re-wrap). No wording change. */
+.csx-page .csx-doc:not(#cs-biomeds-of-colorado-springs-doc):not(#cs-euphoria-wellness-doc):not(#cs-get-bakd-doc):not(#cs-rebud-doc):not(#cs-black-bear-hemp-doc):not(#cs-nova-farms-doc) .csx-lead { text-wrap: pretty; }
+/* T7 (hero headline, phones) six headlines left the state code alone on the last line: cookies "BERNALILLO COUNTY, / NM"
+       320-414px, swish-cannabis "NORTH HOLLYWOOD, / CA" 320-375px and 414px, royal-weed "VAN BUREN COUNTY, / MI"
+       320-375px, rootd-in-the-510 "ALAMEDA COUNTY, / CA" and lava-leaf-organics "SAN JUAN COUNTY, / NM" 320-360px,
+       kanna "OAKLAND, / CA" 320px. Joining ", ST" with a no-break space ran 0-41px past the column, so nothing is joined:
+       on these pages only (their h1 ids), the headline shrinks with the column just enough that "<place>, ST" fits on
+       one line with ~3.5% spare: (100vw - 48px) / K, where K = that segment's width in em (13.58 / 13.10 / 12.73 /
+       12.01 / 12.28 / 7.34) x 1.035; never larger than before (23px under 360px, 26px to 413px, 28px from 414px, kanna
+       38px). Each now reads "#n OF m IN / <place>, ST" on two lines (was three). Smallest: cookies 19.3px at 320px. No
+       other headline changes; 450px and up unchanged (cookies' place span is nowrap there). No wording change. */
+@media (max-width: 359.98px) {
+  .csx-page .tc-head__copy #cs-cookies-title + .mc-head { font-size: min(23px, calc((100vw - 48px) / 14.1)); }
+  .csx-page .tc-head__copy #cs-swish-cannabis-title + .mc-head { font-size: min(23px, calc((100vw - 48px) / 13.6)); }
+  .csx-page .tc-head__copy #cs-royal-weed-title + .mc-head { font-size: min(23px, calc((100vw - 48px) / 13.2)); }
+  .csx-page .tc-head__copy #cs-lava-leaf-organics-title + .mc-head { font-size: min(23px, calc((100vw - 48px) / 12.7)); }
+  .csx-page .tc-head__copy #cs-rootd-in-the-510-title + .mc-head { font-size: min(23px, calc((100vw - 48px) / 12.45)); }
+  .csx-page .tc-head__copy #cs-kanna-title + .mc-head { font-size: min(38px, calc((100vw - 48px) / 7.6)); }
+}
+@media (min-width: 360px) and (max-width: 413.98px) {
+  .csx-page .tc-head__copy #cs-cookies-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 14.1)); }
+  .csx-page .tc-head__copy #cs-swish-cannabis-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 13.6)); }
+  .csx-page .tc-head__copy #cs-royal-weed-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 13.2)); }
+  .csx-page .tc-head__copy #cs-lava-leaf-organics-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 12.7)); }
+  .csx-page .tc-head__copy #cs-rootd-in-the-510-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 12.45)); }
+}
+@media (min-width: 414px) and (max-width: 449.98px) {
+  .csx-page .tc-head__copy #cs-cookies-title + .mc-head { font-size: min(28px, calc((100vw - 48px) / 14.1)); }
+  .csx-page .tc-head__copy #cs-swish-cannabis-title + .mc-head { font-size: min(28px, calc((100vw - 48px) / 13.6)); }
+}
+/* T7 (hero headline, phones; follow-up) four headlines still broke badly on narrow phones: halfpipe-cannabis left
+       "WATSONVILLE" alone on a middle line ("MOSS LANDING, / WATSONVILLE / AND SALINAS") at 340-414px, lovely-buds left
+       "IN" alone at 320px, rebud split the quoted search ("FOR "WEED / NEAR ME"") at 320-340px, and cannabis-connection
+       opened on a short "#1 IN" line at 320-340px once round 6 joined "WESTFIELD AND". No no-break-space join fixes these
+       without running past the column, so on these pages only (their h1 ids) the headline shrinks with the column just
+       enough that the line it needs fits with ~3.5% spare: (100vw - 48px) / K, where K = that line's width in em x 1.035
+       ("WATSONVILLE AND SALINAS" 15.15 -> 15.7; "IN AIRWAY HEIGHTS" 10.64 and "AND IN SOUTHWICK" 10.66 -> 11.05;
+       "FOR "WEED NEAR ME"" 11.94 -> 12.4); never larger than before (26px). Sizes: lovely-buds and cannabis-connection
+       24.6px at 320px (26px from 336px); rebud 21.9px at 320px, 23.5px at 340px (26px from 360px); halfpipe-cannabis
+       19px at 340px (its floor, 1.4% spare), 19.9px at 360px, 20.8px at 375px, 21.8px at 390px, 23.3px at 414px (26px
+       from 449px). Not reachable at 19px or more: halfpipe-cannabis at 320px (needs 17.95px) and at 1440px (needs 33.5px,
+       7% under its 36px), so those two keep "WATSONVILLE" alone. cannabis-connection's "WESTFIELD AND" join is undone in
+       the markup, so it reads "#1 IN WESTFIELD / AND IN SOUTHWICK / NEXT DOOR" at 320-375px, as before round 6. Same
+       round, markup only: the-highlands lede joins "top 3" with a no-break space ("top / 3" at 340px). No wording
+       change. */
+@media (max-width: 339.98px) {
+  .csx-page .tc-head__copy #cs-lovely-buds-title + .mc-head,
+  .csx-page .tc-head__copy #cs-cannabis-connection-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 11.05)); }
+}
+@media (max-width: 359.98px) {
+  .csx-page .tc-head__copy #cs-rebud-title + .mc-head { font-size: min(26px, calc((100vw - 48px) / 12.4)); }
+}
+@media (min-width: 340px) and (max-width: 448.98px) {
+  .csx-page .tc-head__copy #cs-halfpipe-cannabis-title + .mc-head { font-size: max(19px, min(26px, calc((100vw - 48px) / 15.7))); }
+}
+/* end T7 */
+/* H31 */
+/* H31 (hub index.html only, phones under 768px) the hub's content buttons used three layouts: the hero "Book my demo" was
+       a centred pill sized to its text (169px wide in a 272-552px column), "Show all 35 case studies" sat at the column's
+       left edge at its own width (259px), and the closing "Book demo" / "How It Works" filled the column only up to 360px,
+       so from 414px they stopped short of it, centred (360 of 366-552px). Now all four fill their column edge to edge,
+       text centred, at least 44px tall. Measured on the hub at 320, 340, 360, 375, 390, 400, 414, 449 and 600px: each is
+       100% of its column at x 0, label on one line, 44px tall, no page overflow at 320px; only those button boxes change
+       (2 at 320-400px, 4 from 414px), nothing else on the page moves. Scoped by body.cs-index (the hub's body, 1 of the
+       41 pages). 768px and up unchanged. Header button, drawer "Book demo" and the sticky bar are not touched.
+       No wording change: both labels stay as they are. */
+@media (max-width: 767.98px) {
+  body.cs-index .site-main .mc-actions > .btn,
+  body.cs-index .site-main .csx-showall { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
+}
+/* end H31 */
