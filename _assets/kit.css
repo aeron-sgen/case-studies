@@ -1640,3 +1640,22 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
   body.cs-index .site-main .csx-showall { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
 }
 /* end H31 */
+
+/* ===== fix round 7 2026-12-02 (gap-report ids) ===== */
+/* H31 */
+/* H31 (hub index.html only, tablets 768-1023px; owner decision 2 Dec: the content buttons match desktop) the hero "Book
+       my demo" already did (a 168.64px pill sized to its text at the column's left edge, x 0) and "Show all 35 case studies"
+       is hidden from 768px, but the closing "Book demo" / "How It Works" were stacked, 360px each, centred in the column
+       (x 180 of 720 at 768px, x 307.5 of 975 at 1023px) by site-sheets' max-width:1023px .mc-actions:has(> .btn ~ .btn)
+       rule. Now, as at 1024px, they sit side by side in the same order at the column's left edge, sized to their text
+       (142.08px + 165.03px), 14px apart, label on one line; the pair needs 321px, so it fits from 768px (column 720px).
+       Height stays 44px, the site's tap-target minimum below 1024px (site-sheets); 1024px gives the same 44px on a touch
+       screen (42px with a mouse). Measured in Chrome on the hub at 768, 800, 850, 900, 950, 1000 and 1023px: only those 2
+       button boxes change, the closing section is 58px shorter and everything below it moves up 58px; nothing else moves.
+       320-600px and 1024px and up: 0 box changes. Scoped by body.cs-index (the hub's body, 1 of the 41 pages). Header
+       button, drawer "Book demo" and the sticky bar are not touched. No wording change. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  body.cs-index .site-main .mc-actions:has(> .btn ~ .btn) { flex-direction: row; flex-wrap: wrap; align-items: normal; }
+  body.cs-index .site-main .mc-actions:has(> .btn ~ .btn) > .btn { width: auto; }
+}
+/* end H31 */
