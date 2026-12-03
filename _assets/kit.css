@@ -943,6 +943,7 @@ html.is-drawer-open .dzf-p-sticky { transform: translateY(110%) !important; visi
        gap below. (A heading or line of copy for this block would be new words: not done here.) */
 .tc-doc .tc-sec > .tc-cases + .tc-close { margin-top: var(--ds-space-lg); }
 .tc-doc:has(.tc-sec > .tc-cases + .tc-close) { padding-bottom: 0; }
+.mc-actions > .tc-close__t { flex: 0 0 100%; margin: 0; }
 /* end B4 */
 
 /* P130 Halfpipe Cannabis site frames: both screenshots start with a blank white band (the capture missed the store's top bar):
