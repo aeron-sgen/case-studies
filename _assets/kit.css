@@ -562,13 +562,12 @@ html.is-drawer-open .dzf-p-sticky { transform: translateY(110%) !important; visi
        under it on phones) sat above the rail, whose first link draws its own top line 64px further down, so ~160-200px of empty
        band held two lines. Below 1024px the seal goes and the rail sits one section gap (96px) under the hero. Desktop keeps the
        seal (the rail stands beside the text there, not under the hero).
-       Between sections, multi-store pages: the summary block (.csx-all) ends on its figures' bottom line, and the next store
-       (.csx-store) opened with a second line 96px lower plus 64px of padding. That store keeps only the 96px section gap. */
+       (Its multi-store rule ".csx-all + .csx-store" was removed on 2026-12-07: since N4 the summary block follows the last
+       store, so the rule matched nothing.) */
 @media (max-width: 1023.98px) {
   .tc-head .tc-head__seal { display: none; }
   .tc-head + .tc-doc .tc-rail { margin-top: var(--ds-space-2xl); }
 }
-.csx-all + .csx-store { padding-top: 0; border-top: 0; }
 
 /* N1  the store's COUNTY / CITY / AROUND THE STORE strip: three columns at 375px left the figures cramped and off one line.
        Under 560px it is 2 + 1 (AROUND THE STORE takes the second row), so the two figures in a row share one baseline.
