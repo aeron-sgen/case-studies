@@ -1660,3 +1660,18 @@ html:has([data-dzr-sticky]:not(.is-dismissed)) { scroll-padding-bottom: 84px; }
   body.cs-index .site-main .mc-actions:has(> .btn ~ .btn) > .btn { width: auto; }
 }
 /* end H31 */
+
+/* ---- safe fixes 2026-12-07 (owner OK 7 Dec) -------------------------------------------------------------------------- */
+
+/* T16 county maps, County tab only: town labels cut by the picture's own edge. Each frame shows the picture minus the cut
+       strip, at every width. Lovely Buds (Division St): x 0-1270, y 0-1090 of 1400 x 1125 (the cut LIBERTY label and a cut
+       marker go; the lit points end at x 1131). The right-hand cut would leave half of the picture's own OpenStreetMap
+       credit (rows 1097-1115, nothing else below row 1060), so the bottom strip goes too and the frame shows the page's
+       credit chip instead, as the cropped grids do (R63). Swish: x 35-1400 (two cut label ends and cut markers go; no
+       ranked point is in the strip; its credit, bottom right, stays). Hub cards and previews using these files: untouched. */
+.csx-zoom__view--county .csx-zoom__frame:has(> img[src$="/spokane-division-st-zoom-county-spokane-county-weed-near-me.webp"]) { aspect-ratio: 1270 / 1090; overflow: hidden; }
+.csx-zoom__view--county .csx-zoom__frame > img[src$="/spokane-division-st-zoom-county-spokane-county-weed-near-me.webp"] { width: calc(100% * 1400 / 1270); max-width: none; }
+.csx-zoom__view--county .csx-zoom__frame:has(> img[src$="/spokane-division-st-zoom-county-spokane-county-weed-near-me.webp"]) > .csx-zoom__osm { display: block; }
+.csx-zoom__view--county .csx-zoom__frame:has(> img[src$="/north-hollywood-zoom-county-los-angeles-county-weed-near-me.webp"]) { aspect-ratio: 1365 / 1125; overflow: hidden; }
+.csx-zoom__view--county .csx-zoom__frame > img[src$="/north-hollywood-zoom-county-los-angeles-county-weed-near-me.webp"] { width: calc(100% * 1400 / 1365); max-width: none; margin-left: calc(-100% * 35 / 1365); }
+/* end T16 */
